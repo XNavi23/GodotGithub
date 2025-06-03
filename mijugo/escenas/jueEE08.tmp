@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwr1mlm5eh4ac"]
+
+[ext_resource type="PackedScene" uid="uid://bkpbudhlkb2go" path="res://escenas/character_body_2d.tscn" id="1_idnej"]
+[ext_resource type="PackedScene" uid="uid://b0yphttmiuqyk" path="res://escenas/piso.tscn" id="2_hw34t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ufes"]
+size = Vector2(3128, 34)
+
+[node name="juegoprincipal" type="Node2D"]
+position = Vector2(48, 232)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_idnej")]
+position = Vector2(120, 16)
+
+[node name="piso" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(20, 143)
+
+[node name="piso2" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(161, 143)
+
+[node name="piso3" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(302, 143)
+
+[node name="piso4" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(442, 143)
+
+[node name="piso5" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(584, 144)
+
+[node name="piso6" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(728, 96)
+
+[node name="piso7" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(976, 144)
+
+[node name="piso8" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(1104, 144)
+
+[node name="piso9" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(1394, 47)
+
+[node name="piso10" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(1642, 143)
+
+[node name="piso11" parent="." instance=ExtResource("2_hw34t")]
+position = Vector2(1780, 142)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1204, 223)
+shape = SubResource("RectangleShape2D_3ufes")
+
+[connection signal="body_entered" from="Area2D" to="CharacterBody2D" method="_on_area_2d_body_entered"]

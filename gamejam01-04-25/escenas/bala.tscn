@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://drtkwcmrfo6dt"]
+
+[ext_resource type="Script" path="res://scripts/bala.gd" id="1_th7ya"]
+[ext_resource type="Texture2D" uid="uid://djmlfmfpnt4ro" path="res://assets/bala.png" id="2_1vwk5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6wtt"]
+size = Vector2(16, 14)
+
+[node name="Bala" type="Area2D"]
+priority = 20
+script = ExtResource("1_th7ya")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1vwk5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_c6wtt")
